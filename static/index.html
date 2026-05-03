@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>TP2 - Kafka</h1>
+
+<input id="userId" value="1">
+<button onclick="load()">Load User</button>
+
+<pre id="result"></pre>
+
+<script>
+async function load() {
+    const id = document.getElementById("userId").value;
+    const res = await fetch(`/api/users/${id}`);
+    const data = await res.json();
+    document.getElementById("result").textContent =
+        JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
